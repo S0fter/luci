@@ -36,6 +36,24 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Checkout upstream LuCI history
+        run: |
+          git clone --filter=blob:none https://github.com/eamonxg/luci.git "$RUNNER_TEMP/upstream-luci"
+
+      - name: Calculate upstream-based package version
+        id: package-version
+        run: |
+          set -eu
+          set -- $(git -C "$RUNNER_TEMP/upstream-luci" log -1 --format='%ct %h' --abbrev=7 -- modules/luci-mod-dashboard ':(exclude)modules/luci-mod-dashboard/po')
+          test -n "$1"
+          timestamp="$1"
+          short_sha="$2"
+          date_part=$(date -u -d "@$timestamp" '+%y.%j')
+          seconds=$((timestamp % 86400))
+          pkg_version=$(printf '%s.%05d~%s.s0fter' "$date_part" "$seconds" "$short_sha")
+          echo "PKG_VERSION=$pkg_version" >> "$GITHUB_ENV"
+          echo "Upstream package version: $pkg_version"
+
       - name: Generate GitHub App installation token
         if: github.event_name != 'pull_request'
         id: app-token
@@ -86,7 +104,7 @@ jobs:
           ./scripts/feeds install -a
 
           test -f package/feeds/luci/luci-mod-dashboard/Makefile
-          grep -q '^PKG_VERSION:=99\.0$' package/feeds/luci/luci-mod-dashboard/Makefile
+          ! grep -q '^PKG_VERSION:=' package/feeds/luci/luci-mod-dashboard/Makefile
 
           printf '%s\n' 'CONFIG_PACKAGE_luci-mod-dashboard=m' > .config
           make defconfig
@@ -98,7 +116,7 @@ jobs:
         run: |
           set -eu
           make package/feeds/luci/luci-mod-dashboard/compile \
-            V=s -j"$(nproc)" PKG_RELEASE="$PKG_RELEASE"
+            V=s -j"$(nproc)" PKG_VERSION="$PKG_VERSION" PKG_RELEASE="$PKG_RELEASE"
 
           mkdir -p "$GITHUB_WORKSPACE/output_ipk"
           find bin/packages -type f -name 'luci-mod-dashboard_*.ipk' \
