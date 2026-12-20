@@ -25,6 +25,7 @@ jobs:
           fetch-depth: 1
 
       - name: Fetch upstream Dashboard
+        id: fetch-upstream
         run: |
           set -eu
           git clone --filter=blob:none https://github.com/eamonxg/luci.git "$RUNNER_TEMP/upstream-luci"
