@@ -104,9 +104,9 @@ jobs:
           ./scripts/feeds install -a
 
           test -f package/feeds/luci/luci-mod-dashboard/Makefile
-          ! grep -q '^PKG_VERSION:=' package/feeds/luci/luci-mod-dashboard/Makefile
+          python3 -c 'import os,pathlib; p=pathlib.Path("feeds/luci/modules/luci-mod-dashboard/Makefile"); s=p.read_text(); marker="include ../../luci.mk"; assert marker in s; p.write_text(s.replace(marker, "PKG_VERSION:=" + os.environ["PKG_VERSION"] + "\\n\\n" + marker, 1))'
 
-          printf '%s\n' 'CONFIG_PACKAGE_luci-mod-dashboard=m' > .config
+          printf '%s\\n' 'CONFIG_PACKAGE_luci-mod-dashboard=m' > .config
           make defconfig
 
       - name: Build luci-mod-dashboard IPK
@@ -116,11 +116,11 @@ jobs:
         run: |
           set -eu
           make package/feeds/luci/luci-mod-dashboard/compile \
-            V=s -j"$(nproc)" PKG_VERSION="$PKG_VERSION" PKG_RELEASE="$PKG_RELEASE"
+            V=s -j"$(nproc)" PKG_RELEASE="$PKG_RELEASE"
 
           mkdir -p "$GITHUB_WORKSPACE/output_ipk"
           find bin/packages -type f -name 'luci-mod-dashboard_*.ipk' \
-            -exec cp {} "$GITHUB_WORKSPACE/output_ipk/" \;
+            -exec cp {} "$GITHUB_WORKSPACE/output_ipk/" \\;
 
           set -- "$GITHUB_WORKSPACE"/output_ipk/luci-mod-dashboard_*.ipk
           if [ ! -f "$1" ]; then
@@ -148,8 +148,8 @@ jobs:
           for new_ipk in output_ipk/*.ipk; do
             [ -f "$new_ipk" ] || continue
             new_control=$(read_control "$new_ipk")
-            new_package=$(printf '%s\n' "$new_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
-            new_arch=$(printf '%s\n' "$new_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
+            new_package=$(printf '%s\\n' "$new_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
+            new_arch=$(printf '%s\\n' "$new_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
 
             if [ "$new_package" != "luci-mod-dashboard" ] || [ "$new_arch" != "all" ]; then
               echo "::error::Unexpected package metadata: Package=$new_package Architecture=$new_arch"
@@ -159,8 +159,8 @@ jobs:
             for old_ipk in "$FEED_DIR"/packages/*.ipk; do
               [ -f "$old_ipk" ] || continue
               old_control=$(read_control "$old_ipk")
-              old_package=$(printf '%s\n' "$old_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
-              old_arch=$(printf '%s\n' "$old_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
+              old_package=$(printf '%s\\n' "$old_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
+              old_arch=$(printf '%s\\n' "$old_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
 
               if [ "$old_package" = "$new_package" ] && [ "$old_arch" = "$new_arch" ]; then
                 rm -f "$old_ipk"
