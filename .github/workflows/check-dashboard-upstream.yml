@@ -1,0 +1,65 @@
+name: Check upstream Dashboard
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: dashboard-upstream-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout S0fter LuCI
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 1
+
+      - name: Fetch upstream Dashboard
+        run: |
+          set -eu
+          git clone --filter=blob:none https://github.com/eamonxg/luci.git "$RUNNER_TEMP/upstream-luci"
+          upstream_tree=$(git -C "$RUNNER_TEMP/upstream-luci" rev-parse "origin/master:modules/luci-mod-dashboard")
+          local_tree=$(git rev-parse "HEAD:modules/luci-mod-dashboard")
+          echo "Upstream tree: $upstream_tree"
+          echo "Current tree:  $local_tree"
+          if [ "$upstream_tree" = "$local_tree" ]; then
+            echo "Dashboard is already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -C "$RUNNER_TEMP/upstream-luci" archive origin/master modules/luci-mod-dashboard | tar -x -C "$GITHUB_WORKSPACE"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update upstream sync PR
+        if: steps.fetch-upstream.outputs.changed == 'true'
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/update-dashboard-from-upstream
+          delete-branch: true
+          add-paths: modules/luci-mod-dashboard/
+          commit-message: "Sync luci-mod-dashboard from upstream"
+          title: "Update luci-mod-dashboard from upstream"
+          body: |
+            Automated update from eamonxg/luci master.
+
+            This PR contains changes limited to modules/luci-mod-dashboard/.
+            Review the diff, then merge to build and publish the updated IPK.
+
+      - name: Build PR branch
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run build-dashboard.yml --ref automation/update-dashboard-from-upstream
