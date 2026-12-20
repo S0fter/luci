@@ -71,7 +71,7 @@ jobs:
           echo "${SDK_SHA256}  ${SDK_FILENAME}" | sha256sum -c -
           tar --zstd -xf "${SDK_FILENAME}"
           sdk_dir="${SDK_FILENAME%.tar.zst}"
-          echo "SDK_DIR=$PWD/$sdk_dir" >> "$GITHUB_ENV"
+          mv "$sdk_dir" "$RUNNER_TEMP/openwrt-sdk"
 
       - name: Configure LuCI feed and install package
         working-directory: ${{ runner.temp }}/openwrt-sdk
@@ -89,7 +89,7 @@ jobs:
           make defconfig
 
       - name: Build luci-mod-dashboard IPK
-        working-directory: ${{ env.SDK_DIR }}
+        working-directory: ${{ runner.temp }}/openwrt-sdk
         env:
           PKG_RELEASE: ${{ github.run_number }}
         run: |
