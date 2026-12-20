@@ -91,6 +91,7 @@ function collectSections(includes, results, layout) {
 		}
 		catch (e) {
 			console.error(e);
+			includes[i].failed = true;
 			continue;
 		}
 	}
@@ -116,10 +117,16 @@ function rowSizes(n, max, shortFirst) {
 
 function fillRows(nodes, slot) {
 	let i = 0;
+	const regular = nodes.filter(node => {
+		if (node.dataset.dashboardSpan != 'full')
+			return true;
+		node.style.setProperty('--dashboard-per-row', 1);
+		return false;
+	});
 
-	rowSizes(nodes.length, ROWS[slot].max, ROWS[slot].shortFirst).forEach(size => {
+	rowSizes(regular.length, ROWS[slot].max, ROWS[slot].shortFirst).forEach(size => {
 		for (let n = 0; n < size; n++)
-			nodes[i++].style.setProperty('--dashboard-per-row', size);
+			regular[i++].style.setProperty('--dashboard-per-row', size);
 	});
 
 	return nodes;
@@ -191,6 +198,7 @@ function updateTabs(tabMap, tabGroup, items, form) {
 		items.forEach(tab => {
 			const pane = (tab.id === 'layout' && form) ? form : E('div', {
 				'class': 'cbi-section',
+				'id': 'dashboard-detail-' + tab.id,
 				'data-tab': tab.id,
 				'data-tab-title': (tab.count != null) ? '%s (%d)'.format(tab.title, tab.count) : tab.title
 			}, (typeof(tab.content) == 'function') ? tab.content() : tab.content);
@@ -253,7 +261,6 @@ function startPolling(includes, layout, root, form) {
 		tabs: tabMap,
 		extra: extraContainer
 	};
-
 	const headerOffset = () => {
 		const header = document.querySelector('header');
 		return header && [ 'fixed', 'sticky' ].includes(getComputedStyle(header).position)
@@ -378,7 +385,6 @@ function startPolling(includes, layout, root, form) {
 				consumers.forEach(include => include.updateTopology(snapshot));
 			}
 
-
 			if (form)
 				sections.tabs.push({ id: 'layout', title: _('Settings'), content: [] });
 
@@ -392,6 +398,12 @@ function startPolling(includes, layout, root, form) {
 
 			if (sections.tabs.length)
 				updateTabs(tabMap, tabGroup, sections.tabs, form);
+
+			root.querySelectorAll('[data-dashboard-tab]').forEach(link => {
+				const available = sections.tabs.some(tab => tab.id == link.dataset.dashboardTab);
+				link.disabled = !available;
+				link.title = available ? '' : _('Details unavailable.');
+			});
 
 			if (sections.extra.length)
 				L.dom.content(extraContainer, sections.extra);
