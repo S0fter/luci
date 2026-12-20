@@ -44,7 +44,54 @@
 	--dashboard-series-8: #a89f2a;
 }
 
+@media (prefers-color-scheme: dark) {
+	:root:not([data-darkmode="false"]) .Dashboard {
+		--dashboard-extra-lightness: 65%;
+		--dashboard-surface-alt: var(--background-color-medium, #262b34);
+		--dashboard-text: var(--text-color-high, #e6e8eb);
+		--dashboard-text-muted: var(--text-color-high, #9aa3ad);
+		--dashboard-border: var(--border-color-medium, rgba(255, 255, 255, 0.12));
+		--dashboard-series-4: #a98cf0;
+		--dashboard-series-5: #e5652c;
+		--dashboard-series-6: #10a4b8;
+		--dashboard-series-7: #c2438a;
+		--dashboard-series-8: #a89f2a;
+	}
+}
+
 /* ---- Layout ---- */
+.dashboard-client-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.Dashboard .dashboard-client-heading > h3 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.dashboard-client-count {
+	font-size: 12px;
+	font-weight: normal;
+	color: var(--dashboard-text-muted);
+}
+
+.dashboard-network-details { margin-top: 16px; border-top: 1px solid var(--dashboard-border); }
+.dashboard-network-details > summary { padding: 12px 0; cursor: pointer; font-weight: bold; }
+
+.Dashboard [data-dashboard-section]:focus,
+.Dashboard [data-tab]:focus {
+	outline: none;
+}
+
 .dashboard-settings .dashboard-widget-list {
 	display: flex;
 	flex-direction: column;
@@ -173,20 +220,26 @@
 	gap: 14px;
 }
 
-.dashboard-kpi-icon {
+/* KPI and topology use one icon treatment; only the slot size differs. */
+.dashboard-kpi-icon,
+.dashboard-topology-icon {
 	flex-shrink: 0;
-	width: 56px;
-	height: 56px;
-	border-radius: 14px;
+	width: var(--dashboard-icon-size, 56px);
+	height: var(--dashboard-icon-size, 56px);
+	border-radius: 25%;
 	background: var(--dashboard-surface-alt);
 	color: var(--dashboard-primary);
 	position: relative;
 }
 
-.dashboard-kpi-icon::after {
+.dashboard-kpi-icon::after,
+.dashboard-topology-icon::after {
 	content: "";
 	position: absolute;
-	inset: 13px;
+	inset: 0;
+	margin: auto;
+	width: var(--dashboard-icon-glyph-size, 28px);
+	height: var(--dashboard-icon-glyph-size, 28px);
 	background: currentColor;
 	-webkit-mask: var(--dashboard-icon) center / contain no-repeat;
 	mask: var(--dashboard-icon) center / contain no-repeat;
@@ -219,9 +272,8 @@
 	white-space: nowrap;
 }
 
-/* Keep every component reading visible when a temperature or fan card narrows. */
-.dashboard-temperature .dashboard-kpi-line,
-.dashboard-fan .dashboard-kpi-line {
+/* Keep every component reading visible when a temperature card narrows. */
+.dashboard-temperature .dashboard-kpi-line {
 	white-space: normal;
 }
 
@@ -369,23 +421,6 @@
 	white-space: nowrap;
 }
 
-.dashboard-bars-dual {
-	grid-template-columns: 44px minmax(0, 1fr) 48px;
-}
-
-.dashboard-bars-axis-right span {
-	right: auto;
-	left: 8px;
-}
-
-.dashboard-bars-dual .dashboard-lines-time {
-	grid-column: 2;
-}
-
-.dashboard-legend-inline i.dashboard-legend-dashed {
-	mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
-}
-
 .dashboard-bars-scroll {
 	overflow-x: auto;
 	overflow-y: hidden;
@@ -525,13 +560,29 @@
 /* ---- Wireless network boxes (LuCI .ifacebox) ---- */
 .dashboard-net-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
 	gap: 12px;
 	margin-bottom: 18px;
 }
 
 .Dashboard .ifacebox {
 	margin: 0;
+}
+
+.Dashboard .ifacebox[data-dashboard-network-card][aria-current="true"] {
+	box-shadow: inset 0 0 0 2px var(--dashboard-primary);
+}
+
+.Dashboard .ifacebox[data-dashboard-network-card]:focus-visible {
+	outline: 2px solid var(--dashboard-primary);
+	outline-offset: 2px;
+}
+
+.dashboard-net-band {
+	display: block;
+	font-size: 12px;
+	font-weight: normal;
+	color: var(--dashboard-text-muted);
 }
 
 .Dashboard .ifacebox-body {
@@ -576,9 +627,56 @@
 	color: var(--dashboard-text-muted);
 }
 
-.dashboard-client-addresses {
+#dashboard-wifi-table .td {
+	white-space: normal;
 	overflow-wrap: anywhere;
 }
+
+.dashboard-client-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	line-height: 1.4;
+}
+
+.dashboard-client-primary {
+	font-weight: 600;
+}
+
+.dashboard-client-secondary {
+	font-size: 0.875em;
+	color: var(--dashboard-text-muted);
+}
+
+.dashboard-client-transfer {
+	font-variant-numeric: tabular-nums;
+}
+
+.Dashboard tr.dashboard-client-located > td {
+	background: var(--dashboard-surface-alt);
+}
+
+.Dashboard tr.dashboard-client-located > td:first-child {
+	box-shadow: inset 3px 0 var(--dashboard-primary);
+}
+
+.Dashboard .dashboard-client-locate {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--dashboard-primary);
+	font: inherit;
+	text-align: left;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.Dashboard .dashboard-client-locate:hover { text-decoration: underline; }
 
 
 /* ---- Responsive ---- */
@@ -598,17 +696,38 @@
 		--dashboard-gap: 12px;
 	}
 
-	.dashboard-kpi-icon {
-		width: 46px;
-		height: 46px;
-		border-radius: 12px;
-	}
+	.dashboard-kpi-icon { --dashboard-icon-size: 46px; }
 
-	.dashboard-kpi-icon::after {
-		inset: 11px;
-	}
+	.dashboard-kpi-icon,
+	.dashboard-topology-icon { --dashboard-icon-glyph-size: 24px; }
 
 	.dashboard-bars {
 		--dashboard-plot-h: 140px;
 	}
+}
+
+/* Dependent detail tabs stay enabled while their topology widget is shown. */
+.dashboard-widget-list > .item.dashboard-required-tab::after { display: none; }
+
+
+/* Fan chart additions retained from upstream. */
+.dashboard-bars-dual {
+	grid-template-columns: 44px minmax(0, 1fr) 48px;
+}
+
+.dashboard-bars-axis-right span {
+	right: auto;
+	left: 8px;
+}
+
+.dashboard-bars-dual .dashboard-lines-time {
+	grid-column: 2;
+}
+
+.dashboard-legend-inline i.dashboard-legend-dashed {
+	mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
+}
+
+.dashboard-fan .dashboard-kpi-line {
+	white-space: normal;
 }
