@@ -711,8 +711,23 @@
 
 
 /* Fan chart additions retained from upstream. */
-.dashboard-fan .dashboard-kpi-line {
 .dashboard-bars-dual {
+	grid-template-columns: 44px minmax(0, 1fr) 48px;
+}
+
 .dashboard-bars-axis-right span {
+	right: auto;
+	left: 8px;
+}
+
 .dashboard-bars-dual .dashboard-lines-time {
+	grid-column: 2;
+}
+
 .dashboard-legend-inline i.dashboard-legend-dashed {
+	mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
+}
+
+.dashboard-fan .dashboard-kpi-line {
+	white-space: normal;
+}
