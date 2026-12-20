@@ -74,7 +74,7 @@ jobs:
           echo "SDK_DIR=$PWD/$sdk_dir" >> "$GITHUB_ENV"
 
       - name: Configure LuCI feed and install package
-        working-directory: ${{ env.SDK_DIR }}
+        working-directory: ${{ runner.temp }}/openwrt-sdk
         run: |
           set -eu
           sed -i '/^src-git luci /d' feeds.conf.default
