@@ -50,9 +50,9 @@ jobs:
           short_sha="$2"
           date_part=$(date -u -d "@$timestamp" '+%y.%j')
           seconds=$((timestamp % 86400))
-          pkg_version=$(printf '%s.%05d~%s.s0fter' "$date_part" "$seconds" "$short_sha")
+          pkg_version=$(printf '1%s.%05d~%s.s0fter' "$date_part" "$seconds" "$short_sha")
           echo "PKG_VERSION=$pkg_version" >> "$GITHUB_ENV"
-          echo "Upstream package version: $pkg_version"
+          echo "Upstream-based package version: $pkg_version"
 
       - name: Generate GitHub App installation token
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/build-dashboard-topology')
@@ -104,9 +104,9 @@ jobs:
           ./scripts/feeds install -a
 
           test -f package/feeds/luci/luci-mod-dashboard/Makefile
-          python3 -c 'import os,pathlib; p=pathlib.Path("feeds/luci/modules/luci-mod-dashboard/Makefile"); s=p.read_text(); marker="include ../../luci.mk"; assert marker in s; p.write_text(s.replace(marker, "PKG_VERSION:=" + os.environ["PKG_VERSION"] + "\n\n" + marker, 1))'
+          python3 -c 'import os,pathlib; p=pathlib.Path("feeds/luci/modules/luci-mod-dashboard/Makefile"); s=p.read_text(); marker="include ../../luci.mk"; assert marker in s; p.write_text(s.replace(marker, "PKG_VERSION:=" + os.environ["PKG_VERSION"] + "\\n\\n" + marker, 1))'
 
-          printf '%s\n' 'CONFIG_PACKAGE_luci-mod-dashboard=m' > .config
+          printf '%s\\n' 'CONFIG_PACKAGE_luci-mod-dashboard=m' > .config
           make defconfig
 
       - name: Build luci-mod-dashboard IPK
@@ -132,7 +132,7 @@ jobs:
           echo "Built package:"
           ls -l "$GITHUB_WORKSPACE"/output_ipk/
 
-      - name: Publish IPK to central feed
+      - name: Publish IPK to central OPKG feed
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/build-dashboard-topology')
         env:
           FEED_DIR: ${{ github.workspace }}/feedrepo
@@ -148,8 +148,8 @@ jobs:
           for new_ipk in output_ipk/*.ipk; do
             [ -f "$new_ipk" ] || continue
             new_control=$(read_control "$new_ipk")
-            new_package=$(printf '%s\n' "$new_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
-            new_arch=$(printf '%s\n' "$new_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
+            new_package=$(printf '%s\\n' "$new_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
+            new_arch=$(printf '%s\\n' "$new_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
 
             if [ "$new_package" != "luci-mod-dashboard" ] || [ "$new_arch" != "all" ]; then
               echo "::error::Unexpected package metadata: Package=$new_package Architecture=$new_arch"
@@ -159,8 +159,8 @@ jobs:
             for old_ipk in "$FEED_DIR"/packages/*.ipk; do
               [ -f "$old_ipk" ] || continue
               old_control=$(read_control "$old_ipk")
-              old_package=$(printf '%s\n' "$old_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
-              old_arch=$(printf '%s\n' "$old_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
+              old_package=$(printf '%s\\n' "$old_control" | awk -F': *' '$1 == "Package" { print $2; exit }')
+              old_arch=$(printf '%s\\n' "$old_control" | awk -F': *' '$1 == "Architecture" { print $2; exit }')
 
               if [ "$old_package" = "$new_package" ] && [ "$old_arch" = "$new_arch" ]; then
                 rm -f "$old_ipk"
@@ -187,7 +187,7 @@ jobs:
             git -C "$FEED_DIR" pull --rebase origin main
           done
 
-          echo "::error::Could not publish luci-mod-dashboard to the central feed"
+          echo "::error::Could not publish luci-mod-dashboard to the central OPKG feed"
           exit 1
 
       - name: Upload IPK artifact
