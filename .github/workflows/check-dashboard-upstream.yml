@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+  contents: read
 
 concurrency:
   group: dashboard-upstream-check
@@ -18,49 +16,42 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout S0fter LuCI
+      - name: Checkout tested Dashboard baseline
         uses: actions/checkout@v4
         with:
-          ref: master
+          ref: build-dashboard-topology
           fetch-depth: 1
 
-      - name: Fetch upstream Dashboard
-        id: fetch-upstream
+      - name: Compare upstream Dashboard
+        id: compare
         run: |
           set -eu
           git clone --filter=blob:none https://github.com/eamonxg/luci.git "$RUNNER_TEMP/upstream-luci"
+          upstream_sha=$(git -C "$RUNNER_TEMP/upstream-luci" rev-parse origin/master)
           upstream_tree=$(git -C "$RUNNER_TEMP/upstream-luci" rev-parse "origin/master:modules/luci-mod-dashboard")
-          local_tree=$(git rev-parse "HEAD:modules/luci-mod-dashboard")
-          echo "Upstream tree: $upstream_tree"
-          echo "Current tree:  $local_tree"
-          if [ "$upstream_tree" = "$local_tree" ]; then
-            echo "Dashboard is already up to date."
+          baseline_tree=$(git rev-parse "HEAD:modules/luci-mod-dashboard")
+
+          echo "Upstream commit: $upstream_sha"
+          echo "Upstream tree:   $upstream_tree"
+          echo "Baseline tree:   $baseline_tree"
+
+          if [ "$upstream_tree" = "$baseline_tree" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            echo "Dashboard upstream matches the tested baseline."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Dashboard upstream differs from the tested baseline; no files were changed."
           fi
-          git -C "$RUNNER_TEMP/upstream-luci" archive origin/master modules/luci-mod-dashboard | tar -x -C "$GITHUB_WORKSPACE"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Create or update upstream sync PR
-        if: steps.fetch-upstream.outputs.changed == 'true'
-        id: cpr
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: automation/update-dashboard-from-upstream
-          delete-branch: true
-          add-paths: modules/luci-mod-dashboard/
-          commit-message: "Sync luci-mod-dashboard from upstream"
-          title: "Update luci-mod-dashboard from upstream"
-          body: |
-            Automated update from eamonxg/luci master.
-
-            This PR contains changes limited to modules/luci-mod-dashboard/.
-            Review the diff, then merge to build and publish the updated IPK.
-
-      - name: Build PR branch
-        if: steps.cpr.outputs.pull-request-number != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh workflow run build-dashboard.yml --ref automation/update-dashboard-from-upstream
+          {
+            echo "## Dashboard upstream check"
+            echo
+            echo "- Upstream: [eamonxg/luci@$upstream_sha](https://github.com/eamonxg/luci/commit/$upstream_sha)"
+            echo "- Tested baseline: [S0fter/luci@build-dashboard-topology](https://github.com/S0fter/luci/tree/build-dashboard-topology)"
+            if [ "$upstream_tree" = "$baseline_tree" ]; then
+              echo "- Result: upstream matches the tested baseline."
+            else
+              echo "- Result: upstream differs from the tested baseline."
+              echo "- No sync PR was created and no build was started."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
