@@ -7,9 +7,11 @@
 
 const read = rpc.declare({ object: 'luci.dashboard.temperature', method: 'read', params: [ 'since', 'id' ], expect: { '': {} } });
 const temperature = value => Number.isFinite(value) ? '%.1f °C'.format(value) : '—';
-const speed = value => Number.isFinite(value) ? '%d RPM'.format(value) : '—';
 const STEP = 10000, DEFAULT_LINES = 8, MAX_LINES = 64;
-const FAN_PREFIX = 'fan:';
+
+function sensorCategory(sensor, components) {
+	return typeof components[sensor.category] == 'string' ? sensor.category : 'other';
+}
 
 // Rebuild only when sensor metadata changes. Number channels within their
 // component, keeping existing numbers when sources reorder or disappear.
@@ -31,11 +33,10 @@ function nameChannels(channels, components) {
 	}
 }
 
-function colorChannels(tempChannels, fanChannels) {
-	const all = [ ...tempChannels.values(), ...(fanChannels ? fanChannels.values() : []) ];
-	const used = new Set(all.map(channel => channel.color).filter(Boolean));
+function colorChannels(channels) {
+	const used = new Set(Array.from(channels.values(), channel => channel.color));
 	let color = 1;
-	for (const channel of all)
+	for (const channel of channels.values())
 		if (!channel.color) {
 			while (used.has(color))
 				color++;
@@ -49,14 +50,6 @@ function colorChannels(tempChannels, fanChannels) {
 function channelColor(channel) {
 	return channel.color > 8
 		? 'hsl(%d, 60%%, var(--dashboard-extra-lightness))'.format((channel.color * 137.508) % 360) : null;
-}
-
-function niceRpmStep(maxVal) {
-	if (maxVal <= 1000) return 250;
-	if (maxVal <= 2000) return 500;
-	if (maxVal <= 4000) return 1000;
-	if (maxVal <= 8000) return 2000;
-	return 5000;
 }
 
 // CPU selection priorities come from the same registry as component names.
@@ -96,30 +89,20 @@ return baseclass.extend({
 		{ id: 'temperatures', slot: 'tabs', title: _('Temperatures'), order: 40 }
 	],
 
-	hasFans() {
-		return Boolean(this.fan && this.fanData?.status !== 'unsupported' &&
-			Array.isArray(this.fanData?.sensors) && this.fanData.sensors.length > 0);
-	},
-
 	// All views share channel identities, even when the history chart is hidden
 	// or settings are opened first. Selection never changes sensor numbering.
-	syncChannels(data, opts) {
-		const fallbackLabel = opts?.fallbackLabel ?? _('Sensor');
-		const valueKey = opts?.valueKey ?? 'celsius';
-		const state = opts?.target ?? this;
+	syncChannels(data) {
 		let dirty = false;
-
 		if (data.components && typeof data.components == 'object' && !Array.isArray(data.components)) {
-			const components = { other: fallbackLabel, ...Object.fromEntries(Object.entries(data.components)
+			const components = { other: _('Sensor'), ...Object.fromEntries(Object.entries(data.components)
 				.filter(([, label]) => typeof label == 'string').map(([id, label]) => [id, _(label)])) };
-			dirty = JSON.stringify(components) !== JSON.stringify(state.components);
-			state.components = components;
+			dirty = JSON.stringify(components) !== JSON.stringify(this.components);
+			this.components = components;
 		}
-		const components = state.components ||= { other: fallbackLabel };
+		const components = this.components ||= { other: _('Sensor') };
 		const sensors = Array.isArray(data.sensors) ? data.sensors : [];
-		const channels = state.channels ||= new Map();
+		const channels = this.channels ||= new Map();
 		const current = new Map(sensors.slice(0, MAX_LINES).map((sensor, index) => [ sensor.id, { sensor, index } ]));
-
 		for (const [id] of channels)
 			if (!current.has(id)) {
 				channels.delete(id);
@@ -132,26 +115,25 @@ return baseclass.extend({
 				channels.set(id, channel);
 				dirty = true;
 			}
-			const category = typeof components[sensor.category] == 'string' ? sensor.category : 'other';
-			if (channel.label !== sensor.label || channel.index !== index || channel.category !== category) {
-				if (channel.category !== category) {
-					channel.category = category;
-					channel.number = 0;
-					channel.numbered = false;
-				}
+			if (channel.label !== sensor.label || channel.index !== index)
+				dirty = true;
+			const category = sensorCategory(sensor, components);
+			if (channel.category !== category) {
+				channel.category = category;
+				channel.number = 0;
+				channel.numbered = false;
 				dirty = true;
 			}
 			channel.label = sensor.label;
 			channel.index = index;
-			channel.current = sensor[valueKey];
+			channel.current = sensor.celsius;
 		}
 		if (dirty) {
 			nameChannels(channels, components);
-			if (state.trend)
-				state.trend.dirty = true;
+			colorChannels(channels);
+			if (this.trend)
+				this.trend.dirty = true;
 		}
-		if (state === this)
-			colorChannels(channels, this.fan?.channels);
 		return channels;
 	},
 
@@ -168,7 +150,7 @@ return baseclass.extend({
 
 		// Match backend sampling and fetch only new rows after the first load.
 		const last = state.samples[state.samples.length - 1];
-		const tempPromise = L.resolveDefault(read(last ? last[0] : 0, state.id || ''), { status: 'error', sensors: [] }).then(data => {
+		this.pending = L.resolveDefault(read(last ? last[0] : 0, state.id || ''), { status: 'error', sensors: [] }).then(data => {
 			history.update(state, data);
 			this.data = data;
 			this.received = performance.now();
@@ -176,19 +158,6 @@ return baseclass.extend({
 			this.age = Number.isFinite(data.age_ms) ? data.age_ms : null;
 			this.nextRead = this.received + (data.status == 'unsupported' ? 60000
 				: this.age != null && this.age < state.step ? state.step - this.age : state.step);
-			return data;
-		});
-
-		const fanPromise = L.require('view.dashboard.include.14_fan').then(mod => {
-			this.fan = mod;
-			return mod.load();
-		});
-
-		this.pending = Promise.all([ tempPromise, fanPromise ]).then(([ data, fanData ]) => {
-			this.fanData = fanData;
-			const w = this.widgets.find(w => w.id === 'temperature_history');
-			if (w)
-				w.title = this.hasFans() ? _('Temperature and fan history') : _('Temperature history');
 			this.pending = null;
 			return data;
 		});
@@ -199,45 +168,25 @@ return baseclass.extend({
 	// the form library or build any configuration controls.
 	addOptions(section, form, ui) {
 		return this.load().then(data => {
-			const fanChannels = this.hasFans() ? this.fan.syncChannels(this.fanData) : new Map();
 			const channels = this.syncChannels(data);
-			const chartTitle = this.hasFans() ? _('Temperature and fan history') : _('Temperature history');
-			const o = section.option(form.MultiValue, 'temperature_sensors', chartTitle);
+			const o = section.option(form.MultiValue, 'temperature_sensors', _('Temperature history'));
 			o.retain = true;
 			o.forcewrite = true;
 			o.depends({ charts: 'temperature_history', '!contains': true });
-
-			const defaultKeys = [
-				...Array.from(channels.keys()),
-				...Array.from(fanChannels.keys(), id => FAN_PREFIX + id)
-			];
 			o.cfgvalue = () => {
 				const selected = L.toArray(uci.get('dashboard', 'layout', 'temperature_sensors'));
-				return selected.length ? selected : defaultKeys.slice(0, DEFAULT_LINES);
+				return selected.length ? selected : Array.from(channels.keys()).slice(0, DEFAULT_LINES);
 			};
-
-			const addChoice = (key, channel, dashed) => o.value(key, E('span', {
-				'class': 'dashboard-sensor-choice',
-				'title': channel.label
-			}, [
-				E('i', {
-					'class': 'dashboard-series-' + channel.color + (dashed ? ' dashboard-legend-dashed' : ''),
-					'style': channelColor(channel) ? 'background-color:' + channelColor(channel) : null,
-					'aria-hidden': 'true'
-				}),
-				channel.name
-			]));
-
-			// Keep saved IDs selectable even if a device is temporarily absent.
 			for (const [id, channel] of channels)
-				addChoice(id, channel, false);
-			for (const [id, channel] of fanChannels)
-				addChoice(FAN_PREFIX + id, channel, true);
-
-			const validKeys = new Set(defaultKeys);
+				o.value(id, E('span', { 'class': 'dashboard-sensor-choice', 'title': channel.label }, [
+					E('i', { 'class': 'dashboard-series-' + channel.color,
+						'style': channelColor(channel) ? 'background-color:' + channelColor(channel) : null,
+						'aria-hidden': 'true' }), channel.name
+				]));
+			// Keep saved IDs selectable even if a device is temporarily absent.
 			for (const id of L.toArray(uci.get('dashboard', 'layout', 'temperature_sensors')))
-				if (!validKeys.has(id))
-					o.value(id, '%s · %s'.format(_('Unavailable'), id.replace(/^fan:/, '')));
+				if (!channels.has(id))
+					o.value(id, '%s · %s'.format(_('Unavailable'), id));
 			o.validate = (section_id, value) => !L.toArray(value).length ? _('Select at least one sensor.')
 				: L.toArray(value).length <= MAX_LINES || _('Select no more than %d sensors.').format(MAX_LINES);
 			o.renderWidget = function(section_id, option_index, cfgvalue) {
@@ -256,150 +205,83 @@ return baseclass.extend({
 				};
 				return widget.render();
 			};
-			return { slot: 'charts', widget: 'temperature_history', title: chartTitle, options: [ o ] };
+			return { slot: 'charts', widget: 'temperature_history', title: _('Temperature history'), options: [ o ] };
 		});
 	},
 
 	renderChart(data, sensors) {
-		const hasFans = this.hasFans();
-		const fanChannels = hasFans ? this.fan.syncChannels(this.fanData) : new Map();
 		const channels = this.syncChannels(data);
-		const fanState = this.fan?.history;
 		const state = this.history;
 		const span = history.span(state);
-		const isFresh = (d, s) => Boolean(d && s && !s.failed && Number.isFinite(d.age_ms) && d.age_ms < 15000 &&
-			(d.status == 'ok' || d.status == 'partial'));
-		const fresh = isFresh(data, state);
-		const fanFresh = hasFans && isFresh(this.fanData, fanState);
-
+		const fresh = !state.failed && Number.isFinite(data.age_ms) && data.age_ms < 15000
+			&& (data.status == 'ok' || data.status == 'partial');
 		let h = this.trend;
 		if (!h) {
 			h = this.trend = {
-				channels, min: 0, max: 100, fanMax: 2000,
+				channels, min: 0, max: 100,
 				selected: new Set(L.toArray(uci.get('dashboard', 'layout', 'temperature_sensors')).slice(0, MAX_LINES)),
 				plot: E('div'), legend: E('div'), message: charts.empty('')
 			};
 			h.node = charts.card({ title: _('Temperature history'), desc: '°C', body: [ h.plot, h.legend, h.message ] });
 		}
 
-		const combinedId = `${state.id || ''}|${fanState?.id || ''}`;
-		if (h.id !== combinedId) {
-			h.id = combinedId;
+		if (h.id !== state.id) {
+			h.id = state.id;
 			h.min = 0;
 			h.max = 100;
-			h.fanMax = 2000;
 			h.dirty = true;
 		}
 		const tick = Math.floor(performance.now() / state.step);
-		const last = `${state.samples[state.samples.length - 1]?.[0] || 0}|${fanState?.samples[fanState.samples.length - 1]?.[0] || 0}`;
-		if (!h.dirty && h.tick === tick && h.drawn === last && h.fresh === fresh && h.fanFresh === fanFresh)
+		const last = state.samples[state.samples.length - 1]?.[0] || 0;
+		if (!h.dirty && h.tick === tick && h.drawn === last && h.fresh === fresh)
 			return h.node;
 		h.dirty = false;
 		h.tick = tick;
 		h.drawn = last;
 		h.fresh = fresh;
-		h.fanFresh = fanFresh;
 
-		const defaultKeys = [
-			...sensors.map(s => s.id),
-			...(hasFans ? this.fanData.sensors.map(s => FAN_PREFIX + s.id) : [])
-		].slice(0, DEFAULT_LINES);
-		const selected = h.selected.size ? h.selected : new Set(defaultKeys);
-
-		const tempSeries = [], fanSeries = [], legend = [];
-		const addSeries = (map, srcState, prefix, dashed, live, fmt, target, onValue) => {
-			for (const [id, channel] of map) {
-				if (!channel.color || !selected.has(prefix + id))
-					continue;
-				const values = history.series(cur => cur[1] > srcState.now - span * 1000 ? cur[2][channel.index] : null, srcState.samples, srcState.step);
-				for (const point of values)
-					if (Number.isFinite(point.v))
-						onValue(point.v);
-				const className = 'dashboard-series-' + channel.color;
-				const color = channelColor(channel);
-				target.push({ className, color, values, dashed });
-				legend.push({ className, color, dashed, label: channel.name, title: channel.label, value: fmt(live ? channel.current : null) });
-			}
-		};
-
-		addSeries(h.channels, state, '', false, fresh, temperature, tempSeries, v => {
-			h.min = Math.min(h.min, Math.floor(v / 20) * 20);
-			h.max = Math.max(h.max, Math.ceil(v / 20) * 20);
-		});
-		if (hasFans && fanState)
-			addSeries(fanChannels, fanState, FAN_PREFIX, true, fanFresh, speed, fanSeries, v => {
-				if (v > h.fanMax) {
-					const step = niceRpmStep(v);
-					h.fanMax = Math.ceil(v / step) * step;
+		const series = [], legend = [];
+		const selected = h.selected.size ? h.selected : new Set(sensors.slice(0, DEFAULT_LINES).map(sensor => sensor.id));
+		for (const [id, channel] of h.channels) {
+			if (!channel.color || !selected.has(id))
+				continue;
+			const values = history.series(cur => cur[1] > state.now - span * 1000 ? cur[2][channel.index] : null, state.samples, state.step);
+			for (const point of values)
+				if (Number.isFinite(point.v)) {
+					h.min = Math.min(h.min, Math.floor(point.v / 20) * 20);
+					h.max = Math.max(h.max, Math.ceil(point.v / 20) * 20);
 				}
-			});
-
-		const hasTempSeries = tempSeries.length > 0;
-		const hasFanSeries = fanSeries.length > 0;
-		const dualAxis = hasTempSeries && hasFanSeries;
-
-		const title = dualAxis ? _('Temperature and fan history')
-			: hasFanSeries ? _('Fan history')
-			: _('Temperature history');
-		const desc = dualAxis ? '°C / RPM'
-			: hasFanSeries ? 'RPM'
-			: '°C';
-
-		const heading = h.node.querySelector('h3');
-		if (heading && heading.textContent !== title)
-			heading.textContent = title;
-		const descr = h.node.querySelector('.cbi-section-descr');
-		if (descr && descr.textContent !== desc)
-			descr.textContent = desc;
-
-		for (const s of tempSeries) { s.min = h.min; s.max = h.max; }
-		for (const s of fanSeries) { s.min = 0; s.max = h.fanMax; }
-
-		const series = [ ...tempSeries, ...fanSeries ];
-		const levels = [ 0, 1, 2, 3, 4 ];
-		const leftMin = hasTempSeries || !hasFanSeries ? h.min : 0;
-		const leftMax = hasTempSeries || !hasFanSeries ? h.max : h.fanMax;
-
-		h.lines = charts.lines({
-			node: h.lines,
-			end: state.now,
-			span,
-			min: leftMin,
-			max: leftMax,
-			ticks: levels.map(i => ({ value: leftMin + (leftMax - leftMin) * i / 4, label: String(leftMin + (leftMax - leftMin) * i / 4) })),
-			rightMin: dualAxis ? 0 : undefined,
-			rightMax: dualAxis ? h.fanMax : undefined,
-			rightTicks: dualAxis ? levels.map(i => ({ value: h.fanMax * i / 4, label: String(h.fanMax * i / 4) })) : null,
-			ariaLabel: title,
-			series
-		});
+			const className = 'dashboard-series-' + channel.color;
+			const color = channelColor(channel);
+			series.push({ className, color, values });
+			legend.push({ className, color, label: channel.name, title: channel.label, value: temperature(fresh ? channel.current : null) });
+		}
+		h.lines = charts.lines({ node: h.lines, end: state.now, span, min: h.min, max: h.max,
+			ticks: [ 0, 1, 2, 3, 4 ].map(i => {
+				const value = h.min + (h.max - h.min) * i / 4;
+				return { value, label: String(value) };
+			}), ariaLabel: _('Temperature history'), series });
 		if (h.plot.firstChild !== h.lines)
 			L.dom.content(h.plot, h.lines);
 		L.dom.content(h.legend, charts.legend(legend));
-		h.message.textContent = (!fresh && !fanFresh) ? _('Temperature temporarily unavailable')
-			: !series.length ? _('Selected sensors are unavailable') : '';
+		h.message.textContent = !fresh ? _('Temperature temporarily unavailable')
+			: !series.length ? _('Selected temperature sensors are unavailable') : '';
 		return h.node;
 	},
 
 	render(data) {
 		const age = data.age_ms >= 15000 ? Math.floor(data.age_ms / 1000) : 0;
-		if (data === this.renderedData && age === this.renderedAge && this.fanData === this.renderedFanData)
+		if (data === this.renderedData && age === this.renderedAge)
 			return this.sections;
 		this.renderedData = data;
 		this.renderedAge = age;
-		this.renderedFanData = this.fanData;
-
-		if (data.status == 'unsupported') {
-			this.trend = null;
-			return this.sections = { cards: [], charts: [], tabs: [] };
-		}
-
 		const sensors = Array.isArray(data.sensors) ? data.sensors : [];
 		const channels = this.syncChannels(data);
 		const components = this.components;
 		const processor = processorSensor(sensors);
 		const value = processor?.celsius;
-		const unavailable = _('Temperature temporarily unavailable');
+		const message = data.status == 'unsupported' ? _('No supported temperature sensors found') : _('Temperature temporarily unavailable');
+		const stale = data.age_ms >= 15000;
 		const modules = ['nss', 'wifi', 'modem'].map(category => componentTemperature(sensors, category, components[category] || components.other)).filter(Boolean);
 		const sub = [];
 		for (let i = 0; i < modules.length; i += 2)
@@ -407,36 +289,30 @@ return baseclass.extend({
 		if (!processor)
 			sub.push(_('Processor temperature unavailable'));
 		else if (!Number.isFinite(value))
-			sub.push(unavailable);
-		if (age)
-			sub.push(_('Reading age: %d seconds').format(age));
+			sub.push(message);
+		if (stale)
+			sub.push(_('Reading age: %d seconds').format(Math.floor(data.age_ms / 1000)));
 
 		let card, tab;
-		const hasZone = sensors.some(s => s.zone);
+		if (data.status == 'unsupported')
+			this.trend = null;
 		return this.sections = {
-			cards: [{
+			cards: data.status == 'unsupported' ? [] : [{
 				id: 'temperature', node: () => card ||= charts.kpi({
 					icon: 'temperature', title: _('Temperature'), className: 'dashboard-temperature',
 					value: [ '%s %s'.format(components.cpu || _('CPU'), temperature(value)) ], sub, stacked: true
 				})
 			}],
-			charts: [{
+			charts: data.status == 'unsupported' ? [] : [{
 				id: 'temperature_history', node: () => this.renderChart(data, sensors)
 			}],
-			tabs: [{ id: 'temperatures', title: _('Temperatures'), content: () => tab ||= E('div', {}, [
-				age ? E('p', {}, [ _('Reading age: %d seconds').format(age) ]) : '',
+			tabs: data.status == 'unsupported' ? [] : [{ id: 'temperatures', title: _('Temperatures'), content: () => tab ||= E('div', {}, [
+				stale ? E('p', {}, [ _('Reading age: %d seconds').format(Math.floor(data.age_ms / 1000)) ]) : '',
 				data.status == 'partial' ? E('p', {}, [ _('Some temperature sensors are unavailable') ]) : '',
 				sensors.length ? charts.table({
-					head: hasZone
-						? [ _('Component'), _('Sensor'), _('Zone'), _('Temperature') ]
-						: [ _('Component'), _('Sensor'), _('Temperature') ],
-					rows: sensors.map(s => [
-						channels.get(s.id)?.name || components[s.category] || components.other,
-						s.label,
-						...(hasZone ? [ s.zone || '—' ] : []),
-						temperature(s.celsius)
-					])
-				}) : charts.empty(unavailable)
+					head: [ _('Component'), _('Sensor'), _('Temperature') ],
+					rows: sensors.map(s => [ channels.get(s.id)?.name || components[sensorCategory(s, components)], s.label, temperature(s.celsius) ])
+				}) : charts.empty(message)
 			]) }]
 		};
 	}

@@ -75,7 +75,7 @@ return baseclass.extend({
 	icon(name, className) {
 		return E('span', {
 			'class': 'dashboard-icon ' + (className || ''),
-			'style': '--dashboard-icon: url(%s)'.format(L.resource('view/dashboard/icons/' + name + '.svg'))
+			'style': '--dashboard-icon: url(%s)'.format(L.resource('view/dashboard/icons/' + name + '.svg') + '?v=lucide-1980e3d59b0f')
 		});
 	},
 
@@ -138,11 +138,60 @@ return baseclass.extend({
 		const currentRows = tbody.querySelectorAll('tr:not(.table-titles):not(.table-foot):not(.placeholder)');
 		const placeholder = tbody.querySelector('tr.placeholder');
 		const foot = tbody.querySelector('tr.table-foot');
+		const keyedRows = opts.rowKeys ? new Map(Array.from(currentRows, row => [ row.dataset.rowKey, row ])) : null;
+		let cursor = currentRows[0] || placeholder || foot || null;
+		if (keyedRows) {
+			const wanted = new Set(opts.rowKeys.map(String));
+			cursor = null;
+			// Remove departed clients before reconciling order, so a preceding
+			// departure does not move (and blur) otherwise unchanged rows.
+			currentRows.forEach(row => {
+				if (!wanted.has(row.dataset.rowKey)) {
+					keyedRows.delete(row.dataset.rowKey);
+					tbody.removeChild(row);
+				}
+				else if (!cursor) {
+					cursor = row;
+				}
+			});
+			cursor ||= placeholder || foot || null;
+		}
 
 		for (let i = 0; i < rows.length; i++) {
-			const tr = E('tr', { 'class': 'tr ' + (i % 2 ? 'cbi-rowstyle-2' : 'cbi-rowstyle-1') },
-				rows[i].map((content, n) => cell('td', content, head[n])));
-			if (currentRows[i])
+			const attrs = opts.rowAttrs?.[i] || {};
+			const attributes = Object.assign({}, attrs, {
+				'class': 'tr ' + (i % 2 ? 'cbi-rowstyle-2' : 'cbi-rowstyle-1') + (attrs.class ? ' ' + attrs.class : '')
+			});
+			const cells = rows[i].map((content, n) => cell('td', content, head[n]));
+			let tr = keyedRows?.get(String(opts.rowKeys[i]));
+			if (tr) {
+				// Preserve stable client controls and their focus across samples.
+				Object.keys(attributes).forEach(name => {
+					if (attributes[name] == null)
+						tr.removeAttribute(name);
+					else if (tr.getAttribute(name) !== String(attributes[name]))
+						tr.setAttribute(name, attributes[name]);
+				});
+				cells.forEach((td, n) => {
+					if (!tr.children[n])
+						tr.appendChild(td);
+					else if (!tr.children[n].isEqualNode(td))
+						tr.replaceChild(td, tr.children[n]);
+				});
+				while (tr.children.length > cells.length)
+					tr.removeChild(tr.lastChild);
+			}
+			else {
+				tr = E('tr', attributes, cells);
+			}
+			if (keyedRows) {
+				tr.dataset.rowKey = String(opts.rowKeys[i]);
+				if (tr === cursor)
+					cursor = cursor.nextSibling;
+				else
+					tbody.insertBefore(tr, cursor);
+			}
+			else if (currentRows[i])
 				tbody.replaceChild(tr, currentRows[i]);
 			else if (foot)
 				tbody.insertBefore(tr, foot);
@@ -150,8 +199,9 @@ return baseclass.extend({
 				tbody.appendChild(tr);
 		}
 
-		for (let i = rows.length; i < currentRows.length; i++)
-			tbody.removeChild(currentRows[i]);
+		if (!keyedRows)
+			for (let i = rows.length; i < currentRows.length; i++)
+				tbody.removeChild(currentRows[i]);
 
 		if (!rows.length && opts.emptyText) {
 			if (!placeholder) {
@@ -162,6 +212,11 @@ return baseclass.extend({
 					tbody.insertBefore(tr, foot);
 				else
 					tbody.appendChild(tr);
+			}
+			else {
+				const label = placeholder.querySelector('em');
+				if (label && label.textContent !== opts.emptyText)
+					label.textContent = opts.emptyText;
 			}
 		}
 		else if (placeholder) {
@@ -180,6 +235,9 @@ return baseclass.extend({
 				opts.foot.map(content => cell('td', content)).forEach(td => foot.appendChild(td));
 				foot.lastChild.setAttribute('colspan', head.length - opts.foot.length + 1);
 			}
+		}
+		else if (foot) {
+			foot.remove();
 		}
 
 		return table;
@@ -280,12 +338,10 @@ return baseclass.extend({
 		opts.series.forEach((series, n) => {
 			let run = [];
 			const className = series.className || 'dashboard-series-' + (n + 1);
-			const sMin = series.min ?? min;
-			const sMax = series.max ?? max;
 
 			series.values.concat([ { v: null } ]).forEach(p => {
 				if (Number.isFinite(p.v)) {
-					run.push([ 100 - (end - p.t) / (opts.span * 10), 100 - scale(p.v, sMin, sMax) ]);
+					run.push([ 100 - (end - p.t) / (opts.span * 10), 100 - scale(p.v, min, max) ]);
 					return;
 				}
 
@@ -301,27 +357,16 @@ return baseclass.extend({
 							'points': '%.2f,100 %s %.2f,100'.format(run[0][0], points, run[run.length - 1][0])
 						});
 
-					shape('polyline', {
-						'class': className,
-						'points': points,
-						'stroke-dasharray': series.dashed ? '4 3' : 'none',
-						'style': series.color ? 'stroke:' + series.color : ''
-					});
+					shape('polyline', { 'class': className, 'points': points, 'style': series.color ? 'stroke:' + series.color : '' });
 				}
 
 				run = [];
 			});
 		});
 
-		const hasRight = Array.isArray(opts.rightTicks) && opts.rightTicks.length > 0;
-		const rMin = opts.rightMin ?? 0;
-		const rMax = opts.rightMax ?? 1;
 		const axis = opts.node?.querySelector('.dashboard-bars-axis');
-		const rightAxis = opts.node?.querySelector('.dashboard-bars-axis-right');
 		const ago = (opts.span >= 60) ? _('%d min ago').format(Math.round(opts.span / 60)) : _('%d s ago').format(opts.span);
-
-		if (axis && axis.children.length == opts.ticks.length && Boolean(rightAxis) === hasRight &&
-		    (!hasRight || rightAxis.children.length == opts.rightTicks.length)) {
+		if (axis && axis.children.length == opts.ticks.length) {
 			const grid = opts.node.querySelector('.dashboard-bars-grid');
 			opts.ticks.forEach((tick, i) => {
 				const top = '%.2f%%'.format(100 - scale(tick.value, min, max));
@@ -329,14 +374,6 @@ return baseclass.extend({
 				if (axis.children[i].textContent !== String(tick.label))
 					axis.children[i].textContent = tick.label;
 			});
-			if (hasRight) {
-				opts.rightTicks.forEach((tick, i) => {
-					const top = '%.2f%%'.format(100 - scale(tick.value, rMin, rMax));
-					rightAxis.children[i].style.top = top;
-					if (rightAxis.children[i].textContent !== String(tick.label))
-						rightAxis.children[i].textContent = tick.label;
-				});
-			}
 			shapes.forEach((node, i) => {
 				if (plot.children[i] !== node)
 					plot.insertBefore(node, plot.children[i] || null);
@@ -347,7 +384,7 @@ return baseclass.extend({
 			return opts.node;
 		}
 
-		return E('div', { 'class': 'dashboard-bars' + (hasRight ? ' dashboard-bars-dual' : '') }, [
+		return E('div', { 'class': 'dashboard-bars' }, [
 			E('div', { 'class': 'dashboard-bars-axis' }, opts.ticks.map(tick =>
 				E('span', { 'style': 'top:%.2f%%'.format(100 - scale(tick.value, min, max)) }, [ tick.label ]))),
 			E('div', { 'class': 'dashboard-lines-plot' }, [
@@ -355,8 +392,6 @@ return baseclass.extend({
 					E('i', { 'style': 'top:%.2f%%'.format(100 - scale(tick.value, min, max)) }))),
 				svg('svg', { 'viewBox': '0 0 100 100', 'preserveAspectRatio': 'none', 'role': 'img', 'aria-label': opts.ariaLabel || '' }, shapes)
 			]),
-			hasRight ? E('div', { 'class': 'dashboard-bars-axis dashboard-bars-axis-right' }, opts.rightTicks.map(tick =>
-				E('span', { 'style': 'top:%.2f%%'.format(100 - scale(tick.value, rMin, rMax)) }, [ tick.label ]))) : null,
 			E('div', { 'class': 'dashboard-lines-time' }, [
 				E('span', {}, [ ago ]),
 				E('span', {}, [ _('now') ])
@@ -366,13 +401,6 @@ return baseclass.extend({
 
 	legend(items) {
 		return E('div', { 'class': 'dashboard-legend-inline' }, items.map(item =>
-			E('span', { 'title': item.title || null }, [
-				E('i', {
-					'class': [ item.className, item.dashed ? 'dashboard-legend-dashed' : '' ].filter(Boolean).join(' '),
-					'style': item.color ? 'background-color:' + item.color : null
-				}),
-				item.label,
-				(item.value != null) ? E('b', {}, [ item.value ]) : ''
-			])));
+			E('span', { 'title': item.title || null }, [ E('i', { 'class': item.className, 'style': item.color ? 'background-color:' + item.color : null }), item.label, (item.value != null) ? E('b', {}, [ item.value ]) : '' ])));
 	}
 });

@@ -1,27 +1,16 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-08 14:22+0000\n"
-"Last-Translator: Hosted Weblate user 54392 "
-"<hamburger2048@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-10-31 07:19+0000\n"
+"Last-Translator: gw826943555 <gw826943555@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/openwrt/lucimodulesluci-mod-dashboard/zh_Hans/>\n"
 "Language: zh_Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2026.11.dev0\n"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:36
-msgid "%d DHCPv4 lease"
-msgid_plural "%d DHCPv4 leases"
-msgstr[0] "%d 个 DHCPv4 租约"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:37
-msgid "%d DHCPv6 lease"
-msgid_plural "%d DHCPv6 leases"
-msgstr[0] "%d 个 DHCPv6 租约"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:99
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:97
 msgid "%d clients"
 msgstr "%d 个客户端"
 
@@ -31,15 +20,15 @@ msgid "%d core"
 msgid_plural "%d cores"
 msgstr[0] "%d 个核心"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:310
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:277
 msgid "%d min ago"
 msgstr "%d 分钟前"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:74
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:72
 msgid "%d of %d SSIDs active"
 msgstr "%d 个 SSID 活跃，共 %d 个"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:310
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:277
 msgid "%d s ago"
 msgstr "%d 秒前"
 
@@ -51,85 +40,71 @@ msgstr "15 分钟: %.2f"
 msgid "5 min: %.2f"
 msgstr "5 分钟: %.2f"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:324
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:322
 msgid "Active"
 msgstr "活动"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:40
+msgid "Active leases"
+msgstr "活跃租约"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:295
 msgid "Architecture"
 msgstr "架构"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:342
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:340
 msgid "BSSID"
 msgstr "BSSID"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:220
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:374
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:218
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:372
 msgid "Band"
 msgstr "频段"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:336
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:334
 msgid "Bitrate"
 msgstr "速率"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:175
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:173
 msgid "Buffered"
 msgstr "已缓冲"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:143
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:168
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:303
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:14
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:141
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:166
 msgid "CPU"
 msgstr "CPU"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:43
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:87
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:164
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:162
 msgid "CPU usage"
 msgstr "CPU 使用量"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:178
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:176
 msgid "Cached"
 msgstr "已缓存"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:54
-msgid "Center"
-msgstr "居中"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:330
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:328
 msgid "Channel"
 msgstr "信道"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:45
-msgid "Chassis"
-msgstr "底盘"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:56
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:52
 msgid "Collecting data..."
 msgstr "正在收集数据…"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
-msgid "Component"
-msgstr "部件"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:72
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:104
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:164
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:204
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:171
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:223
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:420
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:169
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:418
 msgid "Connected"
 msgstr "已连接"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:32
-msgid "DDR"
-msgstr "DDR"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:8
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:13
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:14
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:19
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:20
 msgid "DHCP Devices"
 msgstr "DHCP 设备"
 
@@ -145,49 +120,34 @@ msgstr "DNSv6"
 msgid "Dashboard"
 msgstr "主页"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:52
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:13
 msgid "Detail tabs"
 msgstr "详情标签页"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:354
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:352
 msgid "Devices Connected"
 msgstr "已连接设备"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:222
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:242
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:73
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:168
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:178
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:220
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:240
 msgid "Down."
 msgstr "下行"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:68
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:170
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:179
-msgid "Download"
-msgstr "下载"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:348
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:346
 msgid "Encryption"
 msgstr "加密"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:34
-msgid "Ethernet"
-msgstr "以太网"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:56
-msgid "FMan"
-msgstr "FMan"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:300
 msgid "Firmware Version"
 msgstr "固件版本"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:274
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:332
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:272
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:330
 msgid "GHz"
 msgstr "GHz"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:39
-msgid "GPU"
-msgstr "GPU"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:188
 msgid "GatewayV4"
@@ -197,19 +157,15 @@ msgstr "IPv4 网关"
 msgid "GatewayV6"
 msgstr "IPv6 网关"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:42
-msgid "GbE"
-msgstr "GbE"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "Gbit/s"
 msgstr "Gbit/s"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:113
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:111
 msgid "Good"
 msgstr "好"
 
-#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:32
+#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:31
 msgid "Grant access to DHCP status display"
 msgstr "授予访问 DHCP 状态展示的权限"
 
@@ -221,19 +177,19 @@ msgstr "授予访问主状态展示的权限"
 msgid "Grant access to the system route status"
 msgstr "授予访问系统路由状态的权限"
 
-#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:41
+#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:40
 msgid "Grant access to wireless status display"
 msgstr "授予访问无线状态展示的权限"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:217
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:380
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:215
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:378
 msgid "Hostname"
 msgstr "主机名"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:218
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:386
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:216
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:384
 msgid "IP Address"
 msgstr "IP 地址"
 
@@ -257,7 +213,7 @@ msgstr "IPv6 网络"
 msgid "IPv6 prefix"
 msgstr "IPv6 前缀"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:208
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:206
 msgid "Interface is disabled"
 msgstr "接口被禁用"
 
@@ -268,7 +224,7 @@ msgstr "接口被禁用"
 msgid "Internet"
 msgstr "互联网"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "Kbit/s"
 msgstr "Kbit/s"
 
@@ -276,21 +232,22 @@ msgstr "Kbit/s"
 msgid "Kernel Version"
 msgstr "内核版本"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:31
-msgid "LPASS"
-msgstr "LPASS"
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:251
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:298
+msgid "Layout"
+msgstr "布局"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:51
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:12
 msgid "Live charts"
 msgstr "实时图表"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:45
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:106
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:156
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:154
 msgid "Load average"
 msgstr "平均负载"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:308
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:298
 msgid "Loading view…"
 msgstr "加载视图中…"
 
@@ -298,72 +255,51 @@ msgstr "加载视图中…"
 msgid "Local Time"
 msgstr "本地时间"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
 msgid "MAC"
 msgstr "MAC"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:338
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:336
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "Mbit/s"
 msgstr "Mbit/s"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:44
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:97
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:144
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:142
 msgid "Memory"
 msgstr "内存"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:172
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:170
 msgid "Memory used"
 msgstr "所用内存"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:53
-msgid "Misc"
-msgstr "杂项"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:290
 msgid "Model"
 msgstr "型号"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:30
-msgid "Modem"
-msgstr "调制解调器"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:40
-msgid "NPU"
-msgstr "NPU"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:29
-msgid "NSS"
-msgstr "NSS"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:121
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:233
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:119
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:231
 msgid "No RX signal"
 msgstr "无 RX 信号"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:38
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:54
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:40
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:53
 msgid "No active leases"
 msgstr "无活跃租约"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:73
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:56
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:52
 msgid "No data received"
 msgstr "无已接收数据"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:283
-msgid "No supported temperature sensors found"
-msgstr "未找到支持的温度传感器"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:90
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:115
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:182
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:246
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:88
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:113
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:180
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:244
 msgid "No wireless clients connected"
 msgstr "无已连接的无线客户端"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:219
 msgid "Noise floor"
 msgstr "噪音层"
 
@@ -375,185 +311,84 @@ msgstr "未配置或未取得地址"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:104
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:140
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:147
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:74
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:50
 msgid "Not connected"
 msgstr "未连接"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:44
-msgid "PHY"
-msgstr "PHY"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:290
-msgid "Processor temperature unavailable"
-msgstr "处理器温度不可用"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:176
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:216
 msgid "Protocol"
 msgstr "协议"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:51
-msgid "RFA"
-msgstr "RFA"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:294
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:310
-msgid "Reading age: %d seconds"
-msgstr "读取时长：%d 秒"
-
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:47
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:204
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:202
 msgid "Resources"
 msgstr "资源"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:57
-msgid "SEC"
-msgstr "SEC"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:219
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:318
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:392
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:217
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:316
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:390
 msgid "SSID"
 msgstr "SSID"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:115
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:61
 msgid "Save & Apply"
 msgstr "保存并应用"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:190
-msgid "Select at least one sensor."
-msgstr "选择至少一个传感器。"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:191
-msgid "Select no more than %d sensors."
-msgstr "选择不超过 %d 个传感器。"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:268
-msgid "Selected temperature sensors are unavailable"
-msgstr "选中的温度传感器不可用"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:97
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:102
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:58
-msgid "Sensor"
-msgstr "传感器"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:55
-msgid "SerDes"
-msgstr "SerDes"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:261
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:308
-msgid "Settings"
-msgstr "设置"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:219
 msgid "Signal"
 msgstr "信号"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:35
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:98
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:398
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:96
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:396
 msgid "Signal Strength"
 msgstr "信号强度"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:23
-msgid "SoC"
-msgstr "SoC"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:311
-msgid "Some temperature sensors are unavailable"
-msgstr "一些气温传感器不可用"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:50
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:11
 msgid "Status cards"
 msgstr "状态卡"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:38
-msgid "Storage"
-msgstr "存储"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:182
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:180
 msgid "Swap used"
 msgstr "所用的 Swap"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:47
-msgid "Switch"
-msgstr "交换机"
-
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:24
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:317
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:46
 msgid "System"
 msgstr "系统"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:46
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:131
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:139
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:130
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:137
 msgid "System load"
 msgstr "系统负载"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:87
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:302
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
-msgid "Temperature"
-msgstr "温度"
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:18
+msgid ""
+"The lists follow the page from top to bottom. What is in a list is shown, in "
+"that order: drag an entry to move it. An empty list shows the defaults."
+msgstr ""
+"列表从上到下跟踪页面。列表中内容以该顺序显示：拖动一个条目移动它。空列表显示"
+"默认。"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:88
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:172
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:208
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:225
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:263
-msgid "Temperature history"
-msgstr "温度历史"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:267
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:283
-msgid "Temperature temporarily unavailable"
-msgstr "温度暂不可用"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:89
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:309
-msgid "Temperatures"
-msgstr "温度"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:52
-msgid "Top Glue"
-msgstr "Top Glue"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:55
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:247
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:54
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:245
 msgid "Total"
 msgstr "总数"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:162
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:409
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:160
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:407
 msgid "Transferred"
 msgstr "已传输"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:49
-msgid "UBI"
-msgstr "UBI"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:50
-msgid "UBI32"
-msgstr "UBI32"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:189
-msgid "Unavailable"
-msgstr "不可用"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:222
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:240
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:74
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:168
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:177
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:220
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:238
 msgid "Up."
 msgstr "上行"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:69
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:170
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:180
-msgid "Upload"
-msgstr "上传"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:22
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:170
@@ -562,26 +397,14 @@ msgstr "上传"
 msgid "Uptime"
 msgstr "已运行时长"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:41
-msgid "VE"
-msgstr "VE"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:39
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:41
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:10
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:13
 msgid "WAN traffic"
 msgstr "WAN 流量"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:74
-msgid "Waiting for a new sample..."
-msgstr "正等待新样本…"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:114
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:112
 msgid "Weak"
 msgstr "弱"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:25
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:28
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:37
@@ -589,41 +412,41 @@ msgid "Wireless"
 msgstr "无线"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:36
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:161
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:159
 msgid "Wireless client data usage"
 msgstr "无线客户端数据用量"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:34
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:86
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:89
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:84
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:87
 msgid "Wireless client distribution"
 msgstr "无线客户端分布"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:33
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:72
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:290
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:70
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:288
 msgid "Wireless clients"
 msgstr "无线客户端"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "bit/s"
 msgstr "bit/s"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:87
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:85
 msgid "by SSID"
 msgstr "按 SSID"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:89
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:87
 msgid "clients"
 msgstr "客户端"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:99
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:113
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:114
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:123
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:126
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:233
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:236
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:97
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:111
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:112
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:121
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:124
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:231
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:234
 msgid "dBm"
 msgstr "dBm"
 
@@ -631,22 +454,9 @@ msgstr "dBm"
 msgid "load %.2f"
 msgstr "负载 %.2f"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:339
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:278
 msgid "now"
 msgstr "现在"
-
-#~ msgid "Active leases"
-#~ msgstr "活跃租约"
-
-#~ msgid "Layout"
-#~ msgstr "布局"
-
-#~ msgid ""
-#~ "The lists follow the page from top to bottom. What is in a list is shown, "
-#~ "in that order: drag an entry to move it. An empty list shows the defaults."
-#~ msgstr ""
-#~ "列表从上到下跟踪页面。列表中内容以该顺序显示：拖动一个条目移动它。空列表显"
-#~ "示默认。"
 
 #~ msgid "Strength"
 #~ msgstr "强度"
@@ -660,5 +470,198 @@ msgstr "现在"
 #~ msgid "Devices"
 #~ msgstr "设备"
 
+#~ msgid "Download"
+#~ msgstr "下载"
+
 #~ msgid "Mac"
 #~ msgstr "Mac"
+
+#~ msgid "Upload"
+#~ msgstr "上传"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "%d discovered devices"
+msgstr "发现 %d 台设备"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "%d interfaces"
+msgstr "%d 个接口"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "%d reported peers"
+msgstr "%d 个对端"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "%d wireless associations"
+msgstr "%d 个无线连接"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "%s: go to details"
+msgstr "%s：查看详情"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Access point"
+msgstr "无线接入点"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Address observed on %s"
+msgstr "地址记录来自 %s"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Attachment unknown"
+msgstr "连接位置未知"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Collapse %s"
+msgstr "收起 %s"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Data unavailable"
+msgstr "数据不可用"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Discovered via %s"
+msgstr "通过 %s 发现"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Endpoint attachment not reported."
+msgstr "未获取到设备连接记录。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Expand %s"
+msgstr "展开 %s"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Interface data unavailable."
+msgstr "接口数据不可用。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Interface not identified"
+msgstr "接口未识别"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Interfaces and devices"
+msgstr "接口与设备"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/connections.js
+msgid "Link down"
+msgstr "链路断开"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Link state unknown"
+msgstr "链路状态未知"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/connections.js
+msgid "Link up"
+msgstr "链路已连接"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Mesh peers"
+msgstr "Mesh 对端"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Mixed link state"
+msgstr "部分链路已连接"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Multiple interfaces reported"
+msgstr "发现多个接口记录"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/connections.js
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Network"
+msgstr "网络"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/connections.js
+msgid "Network interface"
+msgstr "网络接口"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Network known; interface not identified"
+msgstr "网络已知，接口未识别"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Network topology"
+msgstr "网络拓扑"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/connections.js
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Networks"
+msgstr "网络"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "No endpoint attachment reported."
+msgstr "未获取到设备连接记录。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "No upstream routes reported."
+msgstr "暂无上游路由记录。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "No wireless associations reported."
+msgstr "暂无无线连接记录。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Not assigned to a configured network"
+msgstr "未分配到已配置的网络"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Other devices"
+msgstr "其他设备"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Peer state unknown"
+msgstr "对端状态未知"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Reported wireless binding"
+msgstr "无线网络关联"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Some attachment data is unavailable."
+msgstr "部分连接数据不可用。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Some wireless data is unavailable."
+msgstr "部分无线数据不可用。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "This device"
+msgstr "本机"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Unassigned interfaces"
+msgstr "未分配的接口"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Upstream routes"
+msgstr "上游路由"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/connections.js
+msgid "Virtual interface"
+msgstr "虚拟接口"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Wireless association data unavailable."
+msgstr "无线连接数据不可用。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_network_path_preview.js
+msgid "Wireless data unavailable."
+msgstr "无线数据不可用。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Wireless peers"
+msgstr "无线对端"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "Wireless uplink"
+msgstr "无线中继上联"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/topology.js
+msgid "%d devices"
+msgstr "%d 台设备"

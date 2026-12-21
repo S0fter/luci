@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-12-02 12:44+0000\n"
-"Last-Translator: semih <str@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-09-06 21:01+0000\n"
+"Last-Translator: egemen <95934830+projectaccc@users.noreply.github.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/openwrt/"
 "lucimodulesluci-mod-dashboard/tr/>\n"
 "Language: tr\n"
@@ -10,130 +10,104 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.9.1.dev0\n"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:36
-msgid "%d DHCPv4 lease"
-msgid_plural "%d DHCPv4 leases"
-msgstr[0] ""
-msgstr[1] ""
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:37
-msgid "%d DHCPv6 lease"
-msgid_plural "%d DHCPv6 leases"
-msgstr[0] ""
-msgstr[1] ""
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:99
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:97
 msgid "%d clients"
-msgstr "%d istemci"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:89
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:124
 msgid "%d core"
 msgid_plural "%d cores"
-msgstr[0] "%d çekirdek"
-msgstr[1] "%d çekirdek"
+msgstr[0] ""
+msgstr[1] ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:310
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:277
 msgid "%d min ago"
-msgstr "%d dk önce"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:74
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:72
 msgid "%d of %d SSIDs active"
-msgstr "%d / %d SSID etkin"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:310
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:277
 msgid "%d s ago"
-msgstr "%d sn önce"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:108
 msgid "15 min: %.2f"
-msgstr "15 dk: %.2f"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:108
 msgid "5 min: %.2f"
-msgstr "5 dk: %.2f"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:324
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:322
 msgid "Active"
-msgstr "Etkin"
+msgstr "Aktif"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:40
+msgid "Active leases"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:295
 msgid "Architecture"
 msgstr "Mimari"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:342
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:340
 msgid "BSSID"
 msgstr "BSSID"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:220
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:374
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:218
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:372
 msgid "Band"
-msgstr "Bant"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:336
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:334
 msgid "Bitrate"
 msgstr "Bit hızı"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:175
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:173
 msgid "Buffered"
-msgstr "Tamponlanan"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:143
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:168
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:303
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:14
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:141
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:166
 msgid "CPU"
-msgstr "CPU"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:43
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:87
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:164
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:162
 msgid "CPU usage"
-msgstr "CPU kullanımı"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:178
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:176
 msgid "Cached"
-msgstr "Önbellekte"
+msgstr ""
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:54
-msgid "Center"
-msgstr "Merkez"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:330
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:328
 msgid "Channel"
 msgstr "Kanal"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:45
-msgid "Chassis"
-msgstr "Kasa"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:56
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:52
 msgid "Collecting data..."
-msgstr "Veri toplanıyor..."
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
-msgid "Component"
-msgstr "Bileşen"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:72
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:104
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:164
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:204
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:171
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:223
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:420
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:169
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:418
 msgid "Connected"
 msgstr "Bağlandı"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:32
-msgid "DDR"
-msgstr "DDR"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:8
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:13
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:14
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:19
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:20
 msgid "DHCP Devices"
 msgstr "DHCP Aygıtları"
 
@@ -149,49 +123,34 @@ msgstr "DNSv6"
 msgid "Dashboard"
 msgstr "Denetim Paneli"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:52
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:13
 msgid "Detail tabs"
-msgstr "Ayrıntı sekmeleri"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:354
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:352
 msgid "Devices Connected"
 msgstr "Bağlı Aygıtlar"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:222
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:242
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:73
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:168
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:178
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:220
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:240
 msgid "Down."
 msgstr "İnd."
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:68
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:170
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:179
-msgid "Download"
-msgstr "İndir"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:348
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:346
 msgid "Encryption"
 msgstr "Şifreleme"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:34
-msgid "Ethernet"
-msgstr "Ethernet"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:56
-msgid "FMan"
-msgstr "FMan"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:300
 msgid "Firmware Version"
 msgstr "Donanım Yazılımı Sürümü"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:274
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:332
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:272
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:330
 msgid "GHz"
 msgstr "GHz"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:39
-msgid "GPU"
-msgstr "GPU"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:188
 msgid "GatewayV4"
@@ -201,19 +160,15 @@ msgstr "GatewayV4"
 msgid "GatewayV6"
 msgstr "GatewayV6"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:42
-msgid "GbE"
-msgstr "GbE"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "Gbit/s"
-msgstr "Gbit/s"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:113
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:111
 msgid "Good"
-msgstr "İyi"
+msgstr ""
 
-#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:32
+#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:31
 msgid "Grant access to DHCP status display"
 msgstr "DHCP durum ekranına erişim izni verin"
 
@@ -225,19 +180,19 @@ msgstr "Ana durum ekranına erişim izni verin"
 msgid "Grant access to the system route status"
 msgstr "Sistem yönlendirme durumuna erişim izni verin"
 
-#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:41
+#: modules/luci-mod-dashboard/root/usr/share/rpcd/acl.d/luci-mod-dashboard.json:40
 msgid "Grant access to wireless status display"
 msgstr "Kablosuz durum ekranına erişim izni verin"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:217
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:380
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:215
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:378
 msgid "Hostname"
 msgstr "Ana bilgisayar adı"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:218
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:386
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:216
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:384
 msgid "IP Address"
 msgstr "IP Adresi"
 
@@ -261,9 +216,9 @@ msgstr "IPv6 İnternet"
 msgid "IPv6 prefix"
 msgstr "IPv6 ön eki"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:208
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:206
 msgid "Interface is disabled"
-msgstr "Arayüz devre dışı"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:21
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:23
@@ -272,292 +227,169 @@ msgstr "Arayüz devre dışı"
 msgid "Internet"
 msgstr "İnternet"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "Kbit/s"
-msgstr "Kbit/s"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:285
 msgid "Kernel Version"
 msgstr "Çekirdek Sürümü"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:31
-msgid "LPASS"
-msgstr "LPASS"
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:251
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:298
+msgid "Layout"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:51
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:12
 msgid "Live charts"
-msgstr "Canlı grafikler"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:45
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:106
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:156
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:154
 msgid "Load average"
-msgstr "Yük ortalaması"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:308
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:298
 msgid "Loading view…"
-msgstr "Görünüm yükleniyor…"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:280
 msgid "Local Time"
 msgstr "Yerel Zaman"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:46
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:47
 msgid "MAC"
 msgstr "MAC"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:338
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:336
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "Mbit/s"
 msgstr "Mbit/s"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:44
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:97
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:144
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:142
 msgid "Memory"
-msgstr "Bellek"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:172
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:170
 msgid "Memory used"
-msgstr "Kullanılan bellek"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:53
-msgid "Misc"
-msgstr "Çeşitli"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:290
 msgid "Model"
 msgstr "Model"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:30
-msgid "Modem"
-msgstr "Modem"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:40
-msgid "NPU"
-msgstr "NPU"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:29
-msgid "NSS"
-msgstr "NSS"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:121
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:233
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:119
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:231
 msgid "No RX signal"
-msgstr "RX sinyali yok"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:38
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:54
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:40
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:53
 msgid "No active leases"
-msgstr "Etkin kira yok"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:73
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:56
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:52
 msgid "No data received"
-msgstr "Veri alınmadı"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:283
-msgid "No supported temperature sensors found"
-msgstr "Desteklenen sıcaklık sensörü bulunamadı"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:90
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:115
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:182
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:246
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:88
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:113
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:180
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:244
 msgid "No wireless clients connected"
-msgstr "Bağlı kablosuz istemci yok"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:219
 msgid "Noise floor"
-msgstr "Gürültü tabanı"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:74
 msgid "Not configured or no address acquired"
-msgstr "Yapılandırılmamış veya adres alınmamış"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:72
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:104
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:140
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:147
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:74
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:50
 msgid "Not connected"
 msgstr "Bağlı değil"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:44
-msgid "PHY"
-msgstr "PHY"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:290
-msgid "Processor temperature unavailable"
-msgstr "İşlemci sıcaklığı alınamıyor"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:176
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:216
 msgid "Protocol"
 msgstr "Protokol"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:51
-msgid "RFA"
-msgstr "RFA"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:294
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:310
-msgid "Reading age: %d seconds"
-msgstr "Ölçüm yaşı: %d saniye"
-
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:47
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:204
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:202
 msgid "Resources"
-msgstr "Kaynaklar"
+msgstr ""
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:57
-msgid "SEC"
-msgstr "SEC"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:219
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:318
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:392
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:217
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:316
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:390
 msgid "SSID"
 msgstr "SSID"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:115
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:61
 msgid "Save & Apply"
-msgstr "Kaydet & Uygula"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:190
-msgid "Select at least one sensor."
-msgstr "En az bir sensör seçin."
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:191
-msgid "Select no more than %d sensors."
-msgstr "En fazla %d sensör seçin."
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:268
-msgid "Selected temperature sensors are unavailable"
-msgstr "Seçilen sıcaklık sensörlerine erişilemiyor"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:97
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:102
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:58
-msgid "Sensor"
-msgstr "Sensör"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:55
-msgid "SerDes"
-msgstr "SerDes"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:261
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/index.js:308
-msgid "Settings"
-msgstr "Ayarlar"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:219
 msgid "Signal"
-msgstr "Sinyal"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:35
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:98
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:398
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:96
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:396
 msgid "Signal Strength"
 msgstr "Sinyal Gücü"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:23
-msgid "SoC"
-msgstr "SoC"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:311
-msgid "Some temperature sensors are unavailable"
-msgstr "Bazı sıcaklık sensörlerine erişilemiyor"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:50
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:11
 msgid "Status cards"
-msgstr "Durum kartları"
+msgstr ""
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:38
-msgid "Storage"
-msgstr "Depolama"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:182
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:180
 msgid "Swap used"
-msgstr "Kullanılan takas"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:47
-msgid "Switch"
-msgstr "Anahtar"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:24
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:317
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:46
 msgid "System"
 msgstr "Sistem"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:46
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:131
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:139
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:130
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:137
 msgid "System load"
-msgstr "Sistem yükü"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:87
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:302
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:313
-msgid "Temperature"
-msgstr "Sıcaklık"
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:18
+msgid ""
+"The lists follow the page from top to bottom. What is in a list is shown, in "
+"that order: drag an entry to move it. An empty list shows the defaults."
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:88
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:172
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:208
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:225
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:263
-msgid "Temperature history"
-msgstr "Sıcaklık geçmişi"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:267
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:283
-msgid "Temperature temporarily unavailable"
-msgstr "Sıcaklık geçici olarak alınamıyor"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:89
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:309
-msgid "Temperatures"
-msgstr "Sıcaklıklar"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:52
-msgid "Top Glue"
-msgstr "Top Glue"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:55
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:247
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/20_lan.js:54
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:245
 msgid "Total"
 msgstr "Toplam"
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:162
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:409
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:160
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:407
 msgid "Transferred"
 msgstr "Aktarılan"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:49
-msgid "UBI"
-msgstr "UBI"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:50
-msgid "UBI32"
-msgstr "UBI32"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:189
-msgid "Unavailable"
-msgstr "Kullanılamıyor"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:222
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:240
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:74
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:168
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:177
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:220
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:238
 msgid "Up."
 msgstr "Yük."
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:69
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:170
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:180
-msgid "Upload"
-msgstr "Yükle"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:22
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:170
@@ -566,26 +398,14 @@ msgstr "Yükle"
 msgid "Uptime"
 msgstr "Çalışma süresi"
 
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:41
-msgid "VE"
-msgstr "VE"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:39
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:41
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:10
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:13
 msgid "WAN traffic"
-msgstr "WAN trafiği"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:74
-msgid "Waiting for a new sample..."
-msgstr "Yeni örnek bekleniyor..."
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:114
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:112
 msgid "Weak"
-msgstr "Zayıf"
-
-#: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:25
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:28
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:37
@@ -593,54 +413,51 @@ msgid "Wireless"
 msgstr "Kablosuz"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:36
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:161
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:159
 msgid "Wireless client data usage"
-msgstr "Kablosuz istemci veri kullanımı"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:34
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:86
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:89
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:84
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:87
 msgid "Wireless client distribution"
-msgstr "Kablosuz istemci dağılımı"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:33
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:72
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:290
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:70
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:288
 msgid "Wireless clients"
-msgstr "Kablosuz istemciler"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:26
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:25
 msgid "bit/s"
-msgstr "bit/s"
+msgstr ""
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:85
+msgid "by SSID"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:87
-msgid "by SSID"
-msgstr "SSID'ye göre"
-
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:89
 msgid "clients"
-msgstr "istemci"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:99
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:113
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:114
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:123
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:126
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:233
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:236
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:97
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:111
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:112
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:121
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:124
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:231
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:234
 msgid "dBm"
-msgstr "dBm"
+msgstr ""
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:89
 msgid "load %.2f"
-msgstr "yük %.2f"
+msgstr ""
 
-#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:339
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:278
 msgid "now"
-msgstr "şimdi"
-
-#~ msgid "Active leases"
-#~ msgstr "Etkin kiralar"
+msgstr ""
 
 #~ msgid "Strength"
 #~ msgstr "Güç"
@@ -654,5 +471,11 @@ msgstr "şimdi"
 #~ msgid "Devices"
 #~ msgstr "Aygıtlar"
 
+#~ msgid "Download"
+#~ msgstr "İndir"
+
 #~ msgid "Mac"
 #~ msgstr "Mac"
+
+#~ msgid "Upload"
+#~ msgstr "Yükleme"

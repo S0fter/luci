@@ -18,7 +18,6 @@
 				"file": [ "list", "read" ],
 				"luci": [ "getUnixtime" ],
 				"luci.dashboard": [ "history", "topology" ],
-				"luci.dashboard.fan": [ "read" ],
 				"luci.dashboard.temperature": [ "read" ],
 				"system": [ "board", "info" ]
 			},
