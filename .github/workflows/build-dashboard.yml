@@ -109,6 +109,21 @@ jobs:
           printf '%s\\n' 'CONFIG_PACKAGE_luci-mod-dashboard=m' > .config
           make defconfig
 
+          echo "=== Dashboard package Makefile ==="
+          sed -n '1,100p' feeds/luci/modules/luci-mod-dashboard/Makefile
+          echo "=== Installed package Makefile ==="
+          sed -n '1,100p' package/feeds/luci/luci-mod-dashboard/Makefile
+          echo "=== LuCI make include ==="
+          ls -l feeds/luci/luci.mk
+          echo "=== Dry-run compile target ==="
+          if make -n package/feeds/luci/luci-mod-dashboard/compile V=s > /tmp/dashboard-target.log 2>&1; then
+            sed -n '1,160p' /tmp/dashboard-target.log
+          else
+            rc=$?
+            cat /tmp/dashboard-target.log
+            echo "Diagnostic dry-run exit code: $rc"
+          fi
+
       - name: Build luci-mod-dashboard IPK
         working-directory: ${{ runner.temp }}/openwrt-sdk
         env:
